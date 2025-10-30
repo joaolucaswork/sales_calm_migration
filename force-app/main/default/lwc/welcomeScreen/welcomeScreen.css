@@ -1,0 +1,1445 @@
+/* Estilos customizados para manter a aparência original usando SLDS */
+:host {
+  /* Define custom color properties using SLDS2 format but with original values */
+  --reino-border-color: #d5d5d5;
+  --reino-divisor-color: #000;
+  --reino-date-text-color: #504f4f;
+  --reino-hover-border: #707070;
+  --reino-hover-background: #f3f3f3;
+  --reino-action-color: #323232;
+  --reino-background: white;
+  --reino-shadow-color: rgba(133, 133, 133, 0.1);
+  --reino-cta-background: #926f1b;
+  --reino-cta-text: white;
+  --reino-button-border: #d9d9d9;
+  --reino-changes-button-bg: #f3f3f3;
+  --reino-edit-mode-bg: #f8f8f8;
+  --reino-edit-mode-border: #eaeaea;
+  --reino-badge-color: #f2f2f2;
+  --reino-badge-text: #514f4f;
+  --reino-event-date-color: #666;
+  --reino-notification-bg: #f8f8f8;
+  --reino-notification-border: #eaeaea;
+  --reino-notification-bg: #f8f8f8;
+  --reino-notification-border: #eaeaea;
+  --reino-notification-bg: #f8f8f8;
+  --reino-notification-border: #eaeaea;
+
+  /* Variáveis para controle dinâmico de tamanho */
+  --card-min-width: 18rem;
+  --card-padding: 1rem;
+  --container-max-width: 90%;
+}
+
+.welcome-container {
+  width: var(--container-max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cards-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Novos estilos para prevenir quebra do layout */
+.cards-container {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 1rem !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 5;
+}
+
+.card-column {
+  flex: 0 0 auto !important;
+  padding: 0.5rem !important;
+  min-width: var(--card-min-width) !important;
+  max-width: 24rem !important;
+  /* Garante que no máximo 4 cards apareçam por linha */
+  flex-basis: calc(25% - 1rem) !important;
+  margin: 0 0.5rem !important;
+}
+
+.action-buttons-container {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  justify-content: center !important;
+  gap: 1rem !important;
+}
+
+.action-button-column {
+  flex: 0 1 auto !important;
+  padding: 0.5rem !important;
+  min-width: auto !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+/* Data e contador de tarefas */
+.date-task-container {
+  padding: 1rem;
+  border-radius: 1.25rem !important;
+  border: 1px solid var(--reino-border-color) !important;
+  background-color: var(--reino-background) !important;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.divisor {
+  width: 1px;
+  height: 1.8rem;
+  background-color: var(--reino-divisor-color);
+}
+
+.counter-text {
+  font-weight: var(--lwc-fontWeightBold, 700);
+  font-size: 1.125rem;
+}
+
+/* Estilo para badge de chamadas */
+.call-badge {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background-color: #e5e5e5;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-left: 0.25rem;
+}
+
+.call-badge:hover {
+  background-color: #d8d8d8;
+}
+
+.call-badge-count {
+  font-size: 0.75rem;
+  font-weight: var(--lwc-fontWeightBold, 700);
+  color: #514f4f;
+}
+
+.date-text {
+  color: var(--reino-date-text-color);
+  font-size: 1.125rem;
+}
+
+.task-link {
+  font-size: 1.125rem;
+  color: var(--reino-divisor-color);
+  text-decoration: none;
+}
+
+/* Estilo para o botão do calendário no header */
+.calendar-header-button {
+  border: 2px solid var(--reino-border-color) !important;
+  border-radius: 0.375rem !important;
+  background-color: var(--reino-background) !important;
+  transition: all 0.2s ease;
+  padding: 0.5rem 0.75rem !important;
+}
+
+.calendar-header-button:hover {
+  background-color: var(
+    --slds-c-button-color-background-hover,
+    #f3f3f3
+  ) !important;
+  border-color: var(--reino-hover-border) !important;
+  transform: scale(1.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-decoration: none !important;
+}
+
+.calendar-header-button:focus {
+  border-color: var(--slds-c-button-color-border-primary, #0070d2) !important;
+  box-shadow: 0 0 0 1px var(--slds-c-button-color-border-primary, #0070d2) !important;
+  text-decoration: none !important;
+}
+
+/* Área de saudação */
+.greeting-text::after {
+  content: ",";
+}
+
+/* Cards de métricas */
+.metric-card {
+  background-color: var(--reino-background);
+  border: 1px solid var(--reino-border-color);
+  border-radius: 0.625rem;
+  padding: 1rem;
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  cursor: pointer;
+  justify-content: bottom;
+  transition: all 0.3s;
+  box-shadow: 0 4px 9px var(--reino-shadow-color);
+  display: flex;
+  flex-direction: column;
+  min-height: 9.375rem;
+  position: relative;
+}
+
+.lead-acess lightning-icon {
+  --sds-c-icon-color-background: #f88962;
+}
+
+.oportunidade-acess lightning-icon {
+  --sds-c-icon-color-background: #fcb95b;
+}
+
+.contact-acess lightning-icon {
+  --sds-c-icon-color-background: #7f8de1;
+}
+
+.cliente-acess lightning-icon {
+  --sds-c-icon-color-background: #0070d2;
+}
+
+.event-acess lightning-icon {
+  --sds-c-icon-color-background: #04844b;
+}
+
+.metric-card:hover {
+  border-color: var(--reino-hover-border);
+  transform: scale(1.05);
+}
+
+.metric-card-counter {
+  font-size: 1.5rem;
+  font-weight: var(--lwc-fontWeightBold, 700);
+  text-align: right;
+  line-height: 1;
+}
+
+.metric-card-label {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  white-space: nowrap;
+}
+
+.metric-card-label span {
+  font-size: 1.063rem;
+  font-weight: var(--lwc-fontWeightRegular, 400);
+}
+
+/* Botões de ação */
+.action-button {
+  color: var(--reino-action-color) !important;
+  background-color: var(--reino-background) !important;
+  border: 1px solid var(--reino-button-border) !important;
+  border-radius: 0.313rem !important;
+  padding: 0.5rem 1rem !important;
+  font-size: 1rem !important;
+  transition: all 0.3s;
+  height: auto !important;
+  text-align: center !important;
+  justify-content: center !important;
+  width: fit-content !important;
+  white-space: nowrap !important;
+}
+
+/* Estilo especial para o botão de leads do dia 11 */
+.leads-day11-btn {
+  background-color: #f3f4f5; /* Fundo um pouco mais escuro para destacar */
+  border-color: #0070d2; /* Borda azul para destacar */
+  border-width: 1px; /* Espessura da borda */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra mais pronunciada */
+}
+
+.leads-day11-btn:hover {
+  background-color: #f0f1f2; /* Um tom mais escuro no hover */
+  transform: translateY(-2px); /* Levanta o botão um pouco mais no hover */
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15); /* Sombra mais pronunciada no hover */
+}
+
+/* Container para layout vertical das notificações de leads */
+.lead-notifications-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Notificação de leads sem classificação - Renomeado e ajustado */
+.lead-classification-notification {
+  background-color: #ffffff; /* Fundo branco */
+  color: var(--reino-action-color); /* Texto preto/cinza escuro */
+  padding: 0.4rem 0.8rem; /* Ajuste no padding */
+  border-radius: 0.5rem;
+  font-size: 0.8rem; /* Texto diminuído */
+  font-weight: var(--lwc-fontWeightRegular, 400); /* Peso normal */
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--reino-border-color); /* Borda adicionada */
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* Sombra sutil */
+  white-space: normal; /* Permitir quebra de linha */
+  min-width: auto; /* Remover min-width para ajustar ao conteúdo */
+}
+
+.lead-classification-notification:hover {
+  background-color: #ffffff; /* Fundo cinza claro no hover */
+  border-color: var(--reino-hover-border);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.lead-classification-notification:active {
+  background-color: #e9e9e9; /* Cinza um pouco mais escuro */
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.lead-classification-notification lightning-icon {
+  fill: var(--reino-action-color); /* Ícone preto/cinza escuro */
+}
+
+/* Ajustes no conteúdo interno da notificação */
+.lead-classification-notification .lead-content {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap; /* Permitir quebra de linha */
+  justify-content: center; /* Centralizar se quebrar linha */
+  gap: 0.25rem; /* Espaço entre elementos */
+}
+
+/* Span que agrupa "Você possui" e o contador */
+.lead-classification-notification .lead-notification-text {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.lead-classification-notification .lead-badge-text {
+  color: var(--reino-action-color); /* Texto preto/cinza escuro */
+  font-size: 0.8rem; /* Texto diminuído */
+  font-weight: var(--lwc-fontWeightRegular, 400);
+  line-height: 1.3;
+}
+
+.lead-classification-notification .lead-badge-count {
+  background-color: #f8c844; /* Fundo cinza claro */
+  color: var(--reino-badge-text); /* Texto cinza */
+  padding: 0.1rem 0.4rem; /* Padding ajustado */
+  border-radius: 20px; /* Tornar perfeitamente redondo */
+  font-size: 0.75rem; /* Contador diminuído */
+  font-weight: var(--lwc-fontWeightBold, 700);
+  margin-left: 0.25rem;
+  line-height: 1.1; /* Ajustar line-height para controle de altura */
+  min-width: 1.1rem; /* min-width igual a line-height para aspecto circular */
+  height: 1.1rem; /* Altura igual a line-height */
+  display: inline-flex; /* Para permitir alinhamento */
+  align-items: center; /* Centralizar verticalmente */
+  justify-content: center; /* Centralizar horizontalmente */
+  box-sizing: border-box; /* Incluir padding/border no tamanho total */
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 183, 93, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(255, 183, 93, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 183, 93, 0);
+  }
+}
+
+.unclassified-leads-notification lightning-icon {
+  --sds-c-icon-color-foreground-default: white;
+}
+
+.cta-button {
+  background-color: var(--reino-cta-background) !important;
+  font-weight: var(--lwc-fontWeightBold, 700) !important;
+  color: var(--reino-cta-text) !important;
+}
+
+.action-button:hover {
+  border-color: var(--reino-hover-border) !important;
+  transform: scale(1.03);
+}
+
+/* Ajustes responsivos */
+@media screen and (max-width: 1023px) {
+  :host {
+    --card-min-width: 100%;
+    --container-max-width: 95%;
+  }
+
+  .cards-container,
+  .action-buttons-container {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .card-column {
+    max-width: 95% !important;
+    flex-basis: 95% !important;
+    width: 95% !important;
+    margin: 0.5rem 0 !important;
+  }
+
+  .action-button-column {
+    width: 95% !important;
+  }
+
+  .action-button {
+    width: 100% !important;
+  }
+
+  .metric-card {
+    min-height: 8rem;
+  }
+
+  /* Ajuste da notificação em telas menores */
+  .slds-m-top_small.slds-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .slds-text-heading_small.slds-m-right_small {
+    margin-right: 0 !important;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Ajustes para o container vertical de notificações */
+  .lead-notifications-container {
+    max-width: 95%;
+    gap: 0.375rem;
+  }
+
+  .lead-classification-notification {
+    padding: 0.4rem 0.6rem; /* Padding ligeiramente menor */
+    font-size: 0.75rem; /* Fonte ainda menor */
+    width: auto;
+    max-width: 100%;
+  }
+
+  .lead-classification-notification .lead-content {
+    flex-wrap: wrap; /* Manter quebra de linha */
+    justify-content: center;
+  }
+
+  .lead-classification-notification .lead-notification-text {
+    margin-bottom: 0.1rem; /* Ajuste no espaço se quebrar linha */
+  }
+
+  .lead-classification-notification .lead-badge-text,
+  .lead-classification-notification .lead-badge-count {
+    font-size: 0.7rem; /* Reduzir mais a fonte */
+  }
+
+  .lead-classification-notification .lead-badge-count {
+    padding: 0.05rem 0.3rem;
+    margin-left: 0.2rem;
+    /* Cores já definidas acima, não precisam ser redefinidas aqui */
+  }
+
+  /* Ajustar espaçamento geral do texto */
+  .lead-classification-notification .lead-badge-text.slds-m-left_xx-small {
+    margin-left: 0.2rem;
+  }
+
+  /* Improved responsive behavior for lead badges */
+  .lead-badges-container {
+    justify-content: flex-start !important;
+    gap: 0.5rem !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+  }
+
+  .lead-badge,
+  .lead-badge-icon,
+  .slds-button.lead-badge-icon,
+  .slds-button.lead-badge {
+    font-size: 0.6rem !important;
+    padding: 0.2rem 0.3rem !important;
+    width: 48% !important;
+    max-width: none !important;
+    flex: 0 0 48% !important;
+    height: fit-content !important;
+    margin: 0 0 0.25rem 0 !important;
+  }
+
+  .lead-badge-count,
+  .lead-badge-text {
+    font-size: 0.65rem !important;
+    width: 100% !important;
+  }
+
+  .events-container {
+    max-height: 10rem;
+    gap: 0.5rem !important;
+  }
+
+  .event-item {
+    flex: 0 0 48% !important;
+    width: 48% !important;
+    max-width: none !important;
+    height: auto;
+    margin: 0 0 0.25rem 0 !important;
+  }
+}
+
+@media screen and (min-width: 1024px) and (max-width: 1440px) {
+  :host {
+    --card-min-width: 15rem;
+    --container-max-width: 90%;
+  }
+
+  .card-column {
+    flex-basis: calc(
+      33.33% - 2rem
+    ) !important; /* 3 cards por linha em telas médias */
+  }
+}
+
+@media screen and (min-width: 1441px) {
+  :host {
+    --card-min-width: 18rem;
+    --container-max-width: 90%;
+  }
+
+  .card-column {
+    flex-basis: calc(
+      25% - 2rem
+    ) !important; /* 4 cards por linha em telas grandes */
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .slds-text-heading_large {
+    font-size: 1.625rem;
+    line-height: 2rem;
+  }
+
+  .date-task-container .slds-grid {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .divisor {
+    display: none;
+  }
+}
+
+.cards-wrapper.blurred {
+  transition: opacity 0.4s ease;
+  pointer-events: auto;
+}
+
+.cards-wrapper {
+  transition: opacity 0.4s ease;
+}
+
+.card-focused {
+  transition: all 0.3s ease;
+}
+
+.card-blurred {
+  opacity: 0.7;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+}
+
+/* Botão de alterações recentes */
+.changes-button-container {
+  position: fixed;
+  bottom: 70px;
+  right: 20px;
+  z-index: 5;
+}
+
+.changes-button {
+  background-color: var(--reino-background) !important;
+  border: 1px solid var(--reino-border-color) !important;
+  border-radius: 50% !important;
+  width: 48px;
+  height: 48px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px var(--reino-shadow-color);
+  transition: all 0.3s ease;
+}
+
+.changes-button:hover {
+  transform: scale(1.05);
+  border-color: var(--reino-hover-border) !important;
+}
+
+/* Estilos para os badges de leads */
+.lead-badges-container {
+  margin-top: 0.5rem;
+  min-height: 2rem;
+  max-height: 5.5rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: 100%;
+  padding-top: 0;
+  justify-content: flex-start;
+  align-items: flex-end;
+}
+
+/* Estilo para exibir sempre a barra de rolagem no webkit browsers */
+.lead-badges-container::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.lead-badges-container::-webkit-scrollbar-thumb {
+  background-color: #a0a0a0;
+  border-radius: 6px;
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.3);
+}
+
+.lead-badges-container::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+  border-radius: 6px;
+}
+
+.lead-badges-container::-webkit-scrollbar-thumb:hover {
+  background-color: #888888;
+}
+
+/* Estilo unificado para todos os badges de leads */
+.lead-badge,
+.lead-badge-icon {
+  padding: 0.05rem 0.25rem;
+  border-radius: 0;
+  background-color: transparent;
+  margin-bottom: 0.15rem;
+  transition: all 0.2s ease;
+  width: 48%;
+  flex: 0 0 48%;
+  height: fit-content;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  white-space: normal;
+  align-items: flex-start;
+  box-sizing: border-box;
+  margin-right: 0;
+}
+
+/* Reset any button styling that might affect our badges */
+.slds-button.lead-badge-icon,
+.slds-button.lead-badge {
+  line-height: normal;
+  text-align: left;
+  justify-content: flex-start;
+  min-height: auto;
+  margin: 0 0 0.25rem 0;
+  max-width: none;
+  width: 48%;
+}
+
+.lead-badge:hover,
+.lead-badge-icon:hover {
+  transform: translateY(-1px);
+  background-color: rgba(0, 0, 0, 0.02);
+  border-color: var(--reino-hover-border);
+}
+
+.lead-content {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.lead-content lightning-icon {
+  margin-right: 0.25rem;
+  transform: scale(0.9);
+}
+
+.lead-badge-text {
+  font-weight: var(--lwc-fontWeightMedium, 500);
+  font-size: 0.7rem;
+  color: var(--reino-action-color);
+  white-space: nowrap;
+
+  width: auto;
+}
+
+/* Estilo para o contador em badges de ícone */
+.lead-badge-count {
+  color: var(--reino-event-date-color);
+  font-size: 0.9rem;
+  display: block;
+  font-weight: 700 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  margin-top: 0.05rem;
+  margin-left: 0;
+  flex-basis: 100%;
+}
+
+/* Special styles for lead mais milhao remains */
+.lead-mais-milhao {
+  background-color: rgba(253, 194, 43, 0.25) !important;
+  border-left: 2px solid #e9b424 !important;
+}
+
+.lead-mais-milhao .lead-badge-text,
+.lead-mais-milhao .lead-badge-count {
+  color: #333333 !important;
+}
+
+.lead-mais-milhao:hover {
+  background-color: rgba(253, 194, 43, 0.4) !important;
+  border-left: 2px solid #d6a31f !important;
+}
+
+/* Estilos para o drag and drop */
+.card-dragging {
+  opacity: 0.2;
+  cursor: grabbing !important;
+  z-index: 9999;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.card-drag-placeholder {
+  border: 2px dashed var(--reino-border-color);
+  border-radius: 0.625rem;
+  background-color: rgba(245, 245, 245, 0.5);
+  box-shadow: none;
+  min-height: 9.375rem;
+}
+
+/* Animação para a troca de posição */
+.card-sorting {
+  transition: transform 0.3s ease;
+}
+
+/* Comentários sobre movimentos removidos que estavam causando erros */
+
+/* Ajuste para o container de cards durante o arrasto */
+
+/* Indicador de arrasto */
+.drag-indicator {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  cursor: grab;
+  z-index: 10;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.25rem;
+  transition: all 0.2s ease;
+  padding: 0.25rem;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.drag-indicator:hover {
+  border-color: var(--reino-hover-border);
+  background-color: var(--reino-hover-background);
+}
+
+.drag-indicator:active {
+  cursor: grabbing;
+  transform: scale(0.95);
+}
+
+/* Grid de pontos para o indicador de arrasto */
+.dot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 2px;
+  width: 10px;
+  height: 10px;
+}
+
+.dot {
+  width: 3px;
+  height: 3px;
+  background-color: #707070;
+  border-radius: 50%;
+}
+
+.drag-indicator:hover .dot {
+  background-color: #505050;
+}
+
+/* Edit mode styles */
+.edit-mode-banner {
+  background-color: var(--reino-edit-mode-bg);
+  border: 1px solid var(--reino-edit-mode-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  opacity: 1 !important;
+  z-index: 10;
+  pointer-events: auto !important;
+}
+
+.edit-mode-banner button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: var(--lwc-fontWeightRegular, 400) !important;
+}
+
+.edit-mode-banner button lightning-icon {
+  --sds-c-icon-color-foreground-default: currentColor;
+}
+
+@media screen and (max-width: 768px) {
+  .edit-mode-banner {
+    flex-direction: column;
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+}
+
+/* Make drag indicators more obvious when in edit mode */
+.drag-indicator {
+  opacity: 0.9;
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Edit mode - cursor e aparência dos cards */
+.edit-mode-card {
+  cursor: grab !important;
+  position: relative;
+}
+
+.edit-mode-card:hover {
+  transform: scale(1.05) !important;
+  border-color: var(--reino-hover-border) !important;
+}
+
+.edit-mode-card:active {
+  cursor: grabbing !important;
+}
+
+.edit-mode-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 0.625rem;
+}
+
+/* Manter os indicadores de drag visíveis acima da camada de bloqueio */
+.edit-mode-card .drag-indicator {
+  z-index: 10;
+}
+
+/* Estilos para os badges em modo de edição */
+.edit-mode-card .lead-badge,
+.edit-mode-card .lead-badge-icon {
+  cursor: default !important;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.edit-mode-card .lead-badge-count {
+  opacity: 0.7;
+}
+
+.edit-mode-card .lead-badge:hover,
+.edit-mode-card .lead-badge-icon:hover {
+  transform: none !important;
+  border-color: #cccccc !important;
+  background-color: transparent !important;
+}
+
+/* Estilos para o modo de edição - opacidade reduzida */
+.faded-in-edit-mode {
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* Exceções para os elementos que devem manter interatividade */
+.faded-in-edit-mode button,
+.faded-in-edit-mode a {
+  pointer-events: none;
+}
+
+/* Garantir que o banner de modo de edição permaneça com opacidade total */
+.edit-mode-banner button {
+  pointer-events: auto !important;
+}
+
+/* Garantir que os cards permaneçam com opacidade total */
+.cards-container {
+  opacity: 1 !important;
+  position: relative;
+  z-index: 5;
+}
+
+/* Transição suave para todos os elementos */
+.welcome-container * {
+  transition: opacity 0.3s ease;
+}
+
+/* Tasks due soon indicator */
+.task-due-soon-indicator {
+  display: flex;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  color: #323232;
+  border: 1px solid #d5d5d5;
+  width: fit-content;
+}
+
+.task-due-soon-indicator.completed {
+  background-color: #ebf9e6;
+  border-color: #c9e7c0;
+}
+
+.task-due-soon-indicator lightning-icon {
+  --sds-c-icon-color-foreground-default: #e56798;
+}
+
+.task-due-soon-indicator.completed lightning-icon {
+  --sds-c-icon-color-foreground-default: #4bca81;
+}
+
+.task-due-soon-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: var(--lwc-fontWeightmedium, 500);
+}
+
+/* Leads without calls indicator */
+.leads-without-calls-indicator {
+  display: flex;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.5rem;
+
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  color: #323232;
+  border: 1px solid #d5d5d5;
+  width: fit-content;
+}
+
+.leads-without-calls-indicator:hover {
+  background-color: var(--reino-hover-background);
+}
+
+.leads-without-calls-indicator lightning-icon {
+  --sds-c-icon-color-foreground-default: #f88962;
+}
+
+.leads-without-calls-text {
+  font-size: 0.75rem;
+  margin-top: 0.125rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: var(--lwc-fontWeightmedium, 500);
+}
+
+/* Estilos para o modal de histórico de atividades */
+.slds-modal__content ul.slds-has-dividers_bottom-space > li {
+  padding: 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.slds-modal__content ul.slds-has-dividers_bottom-space > li:hover {
+  background-color: var(--reino-hover-background);
+}
+
+.slds-badge {
+  background-color: var(--reino-badge-color);
+  color: var(--reino-badge-text);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-weight: normal;
+  text-transform: uppercase;
+}
+
+.slds-text-link {
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+/* Estilos específicos para o botão de histórico - mantendo funcionalidade mas removendo customização visual */
+.slds-button_icon[title="Histórico de atividades"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.slds-button_icon[title="Histórico de atividades"]:after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 6px;
+  height: 6px;
+  background-color: #1589ee;
+  border-radius: 50%;
+  display: block;
+}
+
+.slds-button_icon[title="Histórico de atividades"] lightning-icon {
+  --sds-c-icon-color-foreground-default: #1589ee;
+}
+
+/* Estilo especial para o botão de histórico */
+.history-button {
+  position: relative;
+  margin-left: 0.5rem;
+}
+
+.history-button lightning-icon {
+  --sds-c-icon-color-foreground-default: #1589ee;
+  --sds-c-icon-color-background: transparent;
+}
+
+.history-button:hover {
+  background-color: rgba(21, 137, 238, 0.1);
+}
+
+/* Correção para o botão de fechar dos modais */
+.slds-modal__header .slds-modal__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  margin: 0;
+  z-index: 10;
+}
+
+/* Garante que o ícone de fechar tenha o tamanho correto */
+.slds-modal__header lightning-button-icon {
+  --sds-c-button-radius-border: 0.25rem;
+}
+
+/* Estilos para o card de compromissos */
+.events-container {
+  margin-top: 0.75rem;
+  height: 5rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+/* Estilo para exibir sempre a barra de rolagem no webkit browsers */
+.events-container::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.events-container::-webkit-scrollbar-thumb {
+  background-color: #a0a0a0;
+  border-radius: 6px;
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.3);
+}
+
+.events-container::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+  border-radius: 6px;
+}
+
+.events-container::-webkit-scrollbar-thumb:hover {
+  background-color: #888888;
+}
+
+.event-item {
+  padding: 0.1rem 0.4rem;
+  border-radius: 0;
+  background-color: transparent;
+  border-left: 1px solid #ccc;
+  margin-bottom: 0.2rem;
+  transition: all 0.2s ease;
+  flex: 0 0 48%;
+  width: 48%;
+  max-width: none;
+  height: auto;
+  overflow: hidden;
+  margin-right: 0;
+}
+
+.event-item:hover {
+  transform: translateY(-1px);
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.event-content {
+  display: flex;
+  flex-direction: column;
+  white-space: normal;
+}
+
+.event-subject {
+  font-weight: var(--lwc-fontWeightMedium, 500);
+  font-size: 0.75rem;
+  color: var(--reino-action-color);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.event-date {
+  font-size: 0.7rem;
+  color: var(--reino-event-date-color);
+  display: block;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  margin-top: 0.1rem;
+}
+
+.event-location,
+.event-owner {
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem; /* Smaller font for location/owner */
+  color: #666; /* Lighter color */
+  margin-top: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media screen and (max-width: 1023px) {
+  .events-container {
+    max-height: 10rem;
+  }
+
+  .event-item {
+    flex: 0 0 auto;
+    width: fit-content;
+    height: auto;
+  }
+}
+
+/* Styles for Tasks Card List */
+.tasks-container {
+  height: 5rem; /* Match events container height */
+  overflow-y: auto; /* Enable vertical scrollbar */
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  overflow-x: hidden; /* Hide horizontal scrollbar if items wrap unexpectedly */
+  padding-right: 0.5rem; /* Space for scrollbar */
+  display: flex; /* Enable flexbox for horizontal layout */
+  flex-direction: column; /* Stack items vertically by default */
+  gap: 0.5rem; /* Space between task items */
+}
+
+/* Estilo para exibir sempre a barra de rolagem no webkit browsers */
+.tasks-container::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.tasks-container::-webkit-scrollbar-thumb {
+  background-color: #a0a0a0;
+  border-radius: 6px;
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.3);
+}
+
+.tasks-container::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+  border-radius: 6px;
+}
+
+.tasks-container::-webkit-scrollbar-thumb:hover {
+  background-color: #888888;
+}
+
+.task-item {
+  border-bottom: 1px solid var(--reino-border-color);
+  padding-bottom: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.task-item:hover {
+  background-color: var(--reino-hover-background);
+}
+
+.task-content {
+  display: flex;
+  flex-direction: column; /* Stack content vertically */
+}
+
+.task-subject {
+  font-weight: var(--lwc-fontWeightBold, 700);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  max-width: 100%; /* Ensure subject doesn't overflow */
+}
+
+.task-date {
+  font-size: 0.8rem;
+  color: var(--reino-date-text-color);
+  margin-top: 0.1rem;
+}
+
+.task-related {
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #666;
+  margin-top: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Estilos para as abas no modal de histórico */
+.slds-tabs_default__nav {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--lwc-colorBorder, #d9dbdd);
+  margin-bottom: var(--lwc-spacingSmall, 0.75rem);
+}
+
+.slds-tabs_default__item {
+  position: relative;
+}
+
+.slds-tabs_default__item.slds-is-active {
+  color: var(--lwc-colorTextBrand, #0070d2);
+  background-color: #f3f5f9;
+  border-radius: 0.25rem 0.25rem 0 0;
+}
+
+.slds-tabs_default__link {
+  display: flex;
+  align-items: center;
+  padding: var(--lwc-spacingSmall, 0.75rem) var(--lwc-spacingMedium, 1rem);
+  font-size: 0.75rem;
+  font-weight: 400;
+  border-radius: 0;
+  transition: all 0.2s ease;
+  color: var(--lwc-colorTextWeak, #706e6b);
+}
+
+.slds-tabs_default__link:hover {
+  color: var(--lwc-colorTextBrand, #0070d2);
+  background-color: #f7f9fc;
+  text-decoration: none;
+  border-radius: 0.25rem 0.25rem 0 0;
+}
+
+.slds-tabs_default__link:focus {
+  outline: 0;
+  box-shadow: none;
+  text-decoration: none;
+}
+
+.slds-tabs_default__item.slds-is-active .slds-tabs_default__link {
+  color: var(--lwc-colorTextBrand, #0070d2);
+  text-decoration: none;
+}
+
+.slds-tabs__left-icon {
+  margin-right: var(--lwc-spacingXxSmall, 0.25rem);
+}
+
+/* Ajuste para os ícones nas abas */
+.slds-tabs__left-icon lightning-icon {
+  --sds-c-icon-color-foreground-default: currentColor;
+  --sds-c-icon-color-background: transparent;
+}
+
+/* Estilo para a caixa de pesquisa */
+.slds-form-element.slds-m-bottom_medium lightning-input {
+  margin-bottom: 0;
+}
+
+/* Estilos para o conteúdo do modal de histórico de atividades */
+.slds-modal__content .slds-has-dividers_bottom-space {
+  max-height: 400px; /* Altura máxima fixa */
+  overflow-y: auto; /* Habilitar rolagem vertical */
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 0.5rem; /* Espaço para a barra de rolagem */
+}
+
+/* Estilo para exibir sempre a barra de rolagem no webkit browsers */
+.slds-modal__content .slds-has-dividers_bottom-space::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.slds-modal__content .slds-has-dividers_bottom-space::-webkit-scrollbar-thumb {
+  background-color: #a0a0a0;
+  border-radius: 6px;
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.3);
+}
+
+.slds-modal__content .slds-has-dividers_bottom-space::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+  border-radius: 6px;
+}
+
+.slds-modal__content
+  .slds-has-dividers_bottom-space::-webkit-scrollbar-thumb:hover {
+  background-color: #888888;
+}
+
+/* Estilo para destacar as atividades ao passar o mouse */
+.slds-modal__content .slds-has-dividers_bottom-space > li:hover {
+  background-color: var(--reino-hover-background);
+  transition: background-color 0.2s ease;
+}
+
+/* Correção para quando há muitos filtros */
+.slds-modal__content .slds-tabs_default__nav {
+  flex-wrap: wrap;
+}
+
+/* Regra global para estilização de scrollbar em WebKit */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  display: block;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #a0a0a0;
+  border-radius: 6px;
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #888888;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
+  border-radius: 6px;
+}
+
+/* Sobrescrita das regras específicas para manter consistência */
+.lead-badges-container::-webkit-scrollbar-thumb,
+.events-container::-webkit-scrollbar-thumb,
+.tasks-container::-webkit-scrollbar-thumb,
+.slds-modal__content .slds-has-dividers_bottom-space::-webkit-scrollbar-thumb {
+  background-color: #a0a0a0;
+  border-radius: 6px;
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.3);
+}
+
+.lead-badges-container::-webkit-scrollbar-thumb:hover,
+.events-container::-webkit-scrollbar-thumb:hover,
+.tasks-container::-webkit-scrollbar-thumb:hover,
+.slds-modal__content
+  .slds-has-dividers_bottom-space::-webkit-scrollbar-thumb:hover {
+  background-color: #888888;
+}
+
+/* Estilos para o aviso minimalista na barra utilitária */
+.utility-bar-notification {
+  position: fixed;
+  bottom: 4rem; /* Aumentado de 1rem para 4rem para ficar mais acima da barra utilitária */
+  left: 1rem;
+  z-index: 9000;
+  max-width: 24rem;
+  opacity: 0;
+  transform: translateY(1rem);
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notification-content {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background-color: white;
+  border: 1px solid white;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  font-size: 0.875rem;
+}
+
+.notification-content span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.notification-content span:hover {
+  color: var(--reino-cta-background, #926f1b);
+  text-decoration: underline;
+}
+
+/* Responsividade para o aviso */
+@media screen and (max-width: 1023px) {
+  .utility-bar-notification {
+    bottom: 5rem; /* Aumentado de 3.5rem para 5rem para ficar ainda mais acima da barra utilitária em dispositivos móveis */
+    left: 0.5rem;
+    max-width: calc(100% - 1rem);
+  }
+
+  .notification-content {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+}

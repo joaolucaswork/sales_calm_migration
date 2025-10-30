@@ -1,0 +1,1779 @@
+<template>
+  <div class="slds-scope" onfiltercallhistory={handleFilterCallHistory}>
+    <!-- Aviso minimalista no canto inferior esquerdo -->
+    <div class="utility-bar-notification" if:true={showUtilityBarNotification}>
+      <div class="notification-content">
+        <lightning-icon
+          icon-name="standard:call"
+          size="small"
+          class="slds-m-right_x-small"
+        ></lightning-icon>
+        <span
+          class="slds-truncate"
+          onclick={navigateToCallUtility}
+          style="cursor: pointer"
+          >Novo componente de chamada disponível na barra de utilitários</span
+        >
+        <button
+          class="slds-button slds-button_icon slds-m-left_x-small"
+          title="Fechar aviso"
+          onclick={dismissUtilityBarNotification}
+        >
+          <lightning-icon
+            icon-name="utility:close"
+            size="x-small"
+          ></lightning-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="slds-p-around_medium">
+      <div class="slds-grid slds-grid_vertical slds-align_absolute-center">
+        <div
+          class="welcome-container slds-size_1-of-1 slds-medium-size_3-of-4 slds-large-size_2-of-3"
+        >
+          <!-- Header com data e contadores -->
+          <div
+            class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium"
+          >
+            <div class={headerClass}>
+              <div
+                class="slds-grid slds-grid_align-center slds-grid_vertical-align-center"
+              >
+                <div class="slds-p-horizontal_small">
+                  <div
+                    class="slds-text-heading_medium slds-text-color_weak date-text"
+                  >
+                    {formattedDate}
+                  </div>
+                </div>
+
+                <div class="slds-m-horizontal_small divisor"></div>
+
+                <!-- Chamadas -->
+                <a
+                  href="#"
+                  onclick={navigateToCalls}
+                  class="slds-p-horizontal_small slds-no-underline task-link"
+                >
+                  <div class="slds-grid slds-grid_vertical-align-center">
+                    <div class="slds-m-right_x-small">
+                      <lightning-icon
+                        icon-name="standard:log_a_call"
+                        size="small"
+                      ></lightning-icon>
+                    </div>
+                    <div class="slds-grid slds-grid_vertical-align-center">
+                      <div
+                        class="slds-text-heading_medium slds-m-right_xx-small counter-text"
+                      >
+                        {callsCount}
+                      </div>
+                    </div>
+                    <div class="slds-text-body_regular">
+                      Chamadas registradas
+                    </div>
+                  </div>
+                </a>
+
+                <!-- Tarefas-->
+                <div class="slds-m-horizontal_small divisor"></div>
+
+                <a
+                  href="#"
+                  onclick={navigateToTasks}
+                  class="slds-p-horizontal_small slds-no-underline task-link"
+                >
+                  <div class="slds-grid slds-grid_vertical-align-center">
+                    <div class="slds-m-right_x-small">
+                      <lightning-icon
+                        icon-name="standard:task"
+                        size="small"
+                      ></lightning-icon>
+                    </div>
+                    <div
+                      class="slds-text-heading_medium slds-m-right_xx-small counter-text"
+                    >
+                      {openTasksCount}
+                    </div>
+                    <div class="slds-text-body_regular">Tarefas abertas</div>
+                  </div>
+                </a>
+
+                <div class="slds-m-horizontal_small divisor"></div>
+
+                <!-- <a
+                  href="#"
+                  onclick={navigateToEvents}
+                  class="slds-p-horizontal_small slds-no-underline task-link"
+                >
+                  <div class="slds-grid slds-grid_vertical-align-center">
+                    <div class="slds-m-right_x-small">
+                      <lightning-icon
+                        icon-name="standard:event"
+                        size="small"
+                      ></lightning-icon>
+                    </div>
+                    <div
+                      class="slds-text-heading_medium slds-m-right_xx-small counter-text"
+                    >
+                      {upcomingEventsCount}
+                    </div>
+                    <div class="slds-text-body_regular">
+                      Compromissos futuros
+                    </div>
+                  </div>
+                </a> -->
+
+                <!-- Botão do Calendário -->
+                <a
+                  href="#"
+                  onclick={navigateToCalendar}
+                  class="slds-p-horizontal_small slds-no-underline task-link calendar-header-button"
+                  title="Abrir calendário"
+                >
+                  <div class="slds-grid slds-grid_vertical-align-center">
+                    <div class="slds-m-right_x-small">
+                      <lightning-icon
+                        icon-name="standard:event"
+                        size="small"
+                      ></lightning-icon>
+                    </div>
+                    <div class="slds-text-body_regular">
+                      Visualizar Calendário
+                    </div>
+                  </div>
+                </a>
+
+                <div class="slds-grid">
+                  <div class="slds-grid slds-grid_vertical-align-center">
+                    <button
+                      class="slds-button slds-button_icon slds-p-left_x-small"
+                      title="Atualizar dados"
+                      onclick={handleRefresh}
+                    >
+                      <lightning-icon
+                        icon-name="utility:refresh"
+                        size="x-small"
+                        alternative-text="Atualizar"
+                      ></lightning-icon>
+                    </button>
+
+                    <!-- Botão de edição (lápis) -->
+                    <button
+                      class="slds-button slds-button_icon slds-p-left_x-small"
+                      title="Editar dashboard"
+                      onclick={toggleEditMode}
+                    >
+                      <lightning-icon
+                        icon-name={editIconName}
+                        size="x-small"
+                        alternative-text="Editar dashboard"
+                      ></lightning-icon>
+                    </button>
+
+                    <!-- Botão de histórico -->
+                    <button
+                      class="slds-button slds-button_icon slds-p-left_x-small history-button"
+                      title="Histórico de atividades"
+                      onclick={openHistoryModal}
+                    >
+                      <lightning-icon
+                        icon-name="utility:clock"
+                        size="x-small"
+                        alternative-text="Histórico de atividades"
+                      ></lightning-icon>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notificação de leads reposicionada abaixo do header - Layout vertical -->
+          <div
+            class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium lead-notifications-container"
+          >
+            <!-- Novos leads adicionados (primeiro - topo) -->
+            <div
+              class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_small"
+            >
+              <button
+                if:true={hasLeadsDay11}
+                onclick={handleCardClick}
+                data-navigation="navigateToLeadsAtribuidosHoje"
+                class="lead-classification-notification leads-day11-btn slds-p-around_small slds-border_radius-medium"
+                title="Leads de hoje (TodaysLeads)"
+                data-id="leads-day11-btn"
+              >
+                <div class="lead-content">
+                  <span class="lead-notification-text">
+                    <span class="lead-badge-text">Novos leads adicionados</span>
+                    <span class="lead-badge-count slds-m-left_xx-small"
+                      >50</span
+                    >
+                  </span>
+                  <span class="lead-badge-text slds-m-left_xx-small"></span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Leads que não atenderam (segundo - embaixo) -->
+            <div
+              class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium"
+            >
+              <button
+                if:true={hasUnansweredLeads}
+                onclick={handleCardClick}
+                data-navigation="navigateToLeadNaoAtendeu"
+                class="lead-classification-notification slds-p-around_small slds-border_radius-medium"
+                title="Leads Não Atendidos"
+                data-id="lead-nao-atendeu-btn"
+              >
+                <div class="lead-content">
+                  <lightning-icon
+                    icon-name="utility:warning"
+                    size="x-small"
+                    class="slds-m-right_xx-small"
+                  ></lightning-icon>
+                  <span class="lead-notification-text">
+                    <span class="lead-badge-text">Você possui</span>
+                    <span class="lead-badge-count slds-m-left_xx-small"
+                      >{naoAtendeuLeadsLabel}</span
+                    >
+                  </span>
+                  <span class="lead-badge-text slds-m-left_xx-small"
+                    >Leads que não atenderam</span
+                  >
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Saudação -->
+          <div class={greetingClass}>
+            <div class="slds-grid slds-grid_vertical">
+              <div class="slds-grid slds-grid_align-center">
+                <h2
+                  class="slds-text-heading_large slds-m-right_xx-small greeting-text"
+                >
+                  {greeting}
+                </h2>
+                <h2 class="slds-text-heading_large username-text">
+                  {userFirstName}
+                </h2>
+              </div>
+              <div
+                class="slds-m-top_small slds-grid slds-grid_align-center slds-grid_vertical-align-center"
+              >
+                <div class="slds-text-heading_small slds-m-right_small">
+                  {customMessage}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Indicador de modo de edição -->
+          <template if:true={isEditMode}>
+            <div
+              class="slds-m-bottom_medium slds-align_absolute-center edit-mode-banner"
+            >
+              <div class="slds-text-body_regular slds-p-horizontal_small">
+                Modo de edição ativado. Adicione novos cards ou reordene os
+                existentes.
+              </div>
+              <button
+                class="slds-button slds-button_destructive slds-m-horizontal_x-small"
+                onclick={resetCardOrder}
+                title="Restaurar configuração padrão: Leads, Clientes, Oportunidades"
+              >
+                <lightning-icon
+                  icon-name="utility:refresh"
+                  size="x-small"
+                  class="slds-m-right_x-small"
+                ></lightning-icon>
+                Resetar
+              </button>
+
+              <button
+                class="slds-button slds-button_neutral slds-m-horizontal_x-small"
+                onclick={openCustomizationModal}
+              >
+                <lightning-icon
+                  icon-name="utility:add"
+                  size="x-small"
+                  class="slds-m-right_x-small"
+                ></lightning-icon>
+                Adicionar cards
+              </button>
+
+              <button
+                class="slds-button slds-button_brand"
+                onclick={toggleEditMode}
+              >
+                <lightning-icon
+                  icon-name="utility:check"
+                  size="x-small"
+                  variant="inverse"
+                  class="slds-m-right_x-small"
+                ></lightning-icon>
+                Concluir edição
+              </button>
+            </div>
+          </template>
+
+          <!-- Modal de confirmação para resetar os cards -->
+          <template if:true={isResetConfirmationOpen}>
+            <section
+              role="dialog"
+              tabindex="-1"
+              class="slds-modal slds-fade-in-open"
+            >
+              <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                  <button
+                    class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                    title="Fechar"
+                    onclick={cancelResetCardOrder}
+                  >
+                    <lightning-icon
+                      icon-name="utility:close"
+                      size="small"
+                      alternative-text="Fechar"
+                    ></lightning-icon>
+                    <span class="slds-assistive-text">Fechar</span>
+                  </button>
+                  <h2 class="slds-text-heading_medium slds-hyphenate">
+                    Confirmar Ação
+                  </h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                  <div class="slds-text-align_center">
+                    <lightning-icon
+                      icon-name="utility:warning"
+                      size="medium"
+                      class="slds-m-bottom_small"
+                      alternative-text="Aviso"
+                    ></lightning-icon>
+                    <p class="slds-m-bottom_small">
+                      Tem certeza que deseja resetar a configuração dos cards
+                      para o padrão?
+                    </p>
+                    <p>
+                      Os cards serão redefinidos para: <br />
+                      <b>Leads, Clientes e Oportunidades</b>
+                    </p>
+                  </div>
+                </div>
+                <footer class="slds-modal__footer">
+                  <button
+                    class="slds-button slds-button_neutral"
+                    onclick={cancelResetCardOrder}
+                  >
+                    <lightning-icon
+                      icon-name="utility:close"
+                      size="x-small"
+                      class="slds-m-right_x-small"
+                    ></lightning-icon>
+                    Cancelar
+                  </button>
+                  <button
+                    class="slds-button slds-button_destructive"
+                    onclick={confirmResetCardOrder}
+                  >
+                    <lightning-icon
+                      icon-name="utility:refresh"
+                      size="x-small"
+                      class="slds-m-right_x-small"
+                    ></lightning-icon>
+                    Confirmar Reset
+                  </button>
+                </footer>
+              </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+          </template>
+
+          <!-- Cartões de métricas -->
+          <div class={cardsWrapperClass}>
+            <div
+              class="slds-grid slds-grid_align-spread slds-m-bottom_medium cards-container"
+            >
+              <!-- Iteração dos cards na ordem definida pelo usuário -->
+              <template for:each={orderedCards} for:item="cardType">
+                <!-- Lead Card -->
+                <template if:true={cardType.isLead}>
+                  <div
+                    class="slds-col card-column"
+                    key={cardType.id}
+                    data-card-id="lead"
+                    draggable={isDraggable}
+                    ondragstart={handleDragStart}
+                    ondragend={handleDragEnd}
+                    ondragover={handleDragOver}
+                    ondrop={handleDrop}
+                  >
+                    <div
+                      onclick={handleCardClick}
+                      data-navigation="navigateToLeads"
+                      class={leadCardClass}
+                      title="Ver todos os leads"
+                    >
+                      <div
+                        class="drag-indicator"
+                        title="Arraste para reordenar"
+                        draggable="true"
+                        onclick={stopPropagation}
+                        onmousedown={stopPropagation}
+                        if:true={isEditMode}
+                      >
+                        <span class="dot-grid">
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                        </span>
+                      </div>
+                      <div class="metric-card-counter">
+                        {objectsCounts.leads}
+                      </div>
+                      <div class="metric-card-label">
+                        <lightning-icon
+                          icon-name="standard:lead"
+                          size="medium"
+                          class="slds-m-right_x-small slds-vertical-align_middle slds-m-bottom_xx-small"
+                        ></lightning-icon>
+                        <span>Leads</span>
+                      </div>
+                      <div class="lead-badges-container">
+                        <button
+                          onclick={handleCardClick}
+                          data-navigation="navigateToMaisDeMilhao"
+                          class="slds-button slds-button_reset lead-badge-icon lead-mais-milhao"
+                          title="Leads +1 Milhão"
+                          data-id="leads-mais-milhao-btn"
+                          onmouseover={stopPropagation}
+                        >
+                          <div class="lead-content">
+                            <lightning-icon
+                              icon-name="utility:moneybag"
+                              size="x-small"
+                              class="slds-m-right_xx-small"
+                            ></lightning-icon>
+                            <span class="lead-badge-text">+1 Milhão</span>
+                            <span class="lead-badge-count"
+                              >{maisDeMilhaoLeadsLabel}</span
+                            >
+                          </div>
+                        </button>
+
+                        <!-- Leads Frios Button -->
+                        <button
+                          onclick={handleCardClick}
+                          data-navigation="navigateToLeadsFrios"
+                          class="slds-button slds-button_reset lead-badge-icon"
+                          title="Leads Frios"
+                          data-id="leads-frios-btn"
+                          onmouseover={stopPropagation}
+                        >
+                          <div class="lead-content">
+                            <lightning-icon
+                              icon-name="utility:frozen"
+                              size="x-small"
+                              class="slds-m-right_xx-small"
+                            ></lightning-icon>
+                            <span class="lead-badge-text">Leads Frios</span>
+                            <span class="lead-badge-count"
+                              >{leadsFriosLabel}</span
+                            >
+                          </div>
+                        </button>
+
+                        <!-- Retornar Depois Button -->
+                        <button
+                          onclick={handleCardClick}
+                          data-navigation="navigateToLeadsRetornarDepois"
+                          class="slds-button slds-button_reset lead-badge-icon"
+                          title="Retornar Depois"
+                          data-id="retornar-depois-btn"
+                          onmouseover={stopPropagation}
+                        >
+                          <div class="lead-content">
+                            <lightning-icon
+                              icon-name="utility:refresh"
+                              size="x-small"
+                              class="slds-m-right_xx-small"
+                            ></lightning-icon>
+                            <span class="lead-badge-text">Retornar Depois</span>
+                            <span class="lead-badge-count"
+                              >{retornarDepoisLabel}</span
+                            >
+                          </div>
+                        </button>
+
+                        <!-- Botão para Leads Sem Classificação - Moved next to Retornar Depois -->
+                        <button
+                          onclick={handleCardClick}
+                          data-navigation="navigateToLeadSemClassificacao"
+                          class="slds-button slds-button_reset lead-badge-icon"
+                          title="Leads Sem Classificação"
+                          data-id="lead-sem-classificacao-btn"
+                          onmouseover={stopPropagation}
+                        >
+                          <div class="lead-content">
+                            <lightning-icon
+                              icon-name="utility:help"
+                              size="x-small"
+                              class="slds-m-right_xx-small"
+                            ></lightning-icon>
+                            <span class="lead-badge-text"
+                              >Sem Classificação</span
+                            >
+                            <span class="lead-badge-count"
+                              >{unclassifiedLeadsLabel}</span
+                            >
+                          </div>
+                        </button>
+
+                        <button
+                          onclick={handleCardClick}
+                          data-navigation="navigateToNonVisualizedLeads"
+                          class="slds-button slds-button_reset lead-badge-icon"
+                          title="Leads não visualizados"
+                          data-id="non-visualized-leads-btn"
+                          onmouseover={stopPropagation}
+                        >
+                          <div class="lead-content">
+                            <lightning-icon
+                              icon-name="utility:warning"
+                              size="x-small"
+                              class="slds-m-right_xx-small"
+                            ></lightning-icon>
+                            <span class="lead-badge-text"
+                              >Não visualizados</span
+                            >
+                            <span class="lead-badge-count"
+                              >{unopenedLeadsLabel}</span
+                            >
+                          </div>
+                        </button>
+
+                        <button
+                          onclick={handleCardClick}
+                          data-navigation="navigateToVisualizedLeads"
+                          class="slds-button slds-button_reset lead-badge-icon"
+                          title="Leads visualizados"
+                          data-id="visualized-leads-btn"
+                          onmouseover={stopPropagation}
+                        >
+                          <div class="lead-content">
+                            <lightning-icon
+                              icon-name="utility:preview"
+                              size="x-small"
+                              class="slds-m-right_xx-small"
+                            ></lightning-icon>
+                            <span class="lead-badge-text">Visualizados</span>
+                            <span class="lead-badge-count"
+                              >{openedLeadsLabel}</span
+                            >
+                          </div>
+                        </button>
+
+                        <!-- Novas categorias de Leads (com ícone e contador ao lado) -->
+                        <button
+                          onclick={handleCardClick}
+                          data-navigation="navigateToLeadInteressado"
+                          class="slds-button slds-button_reset lead-badge-icon"
+                          title="Leads Interessados"
+                          data-id="lead-interessado-btn"
+                          onmouseover={stopPropagation}
+                        >
+                          <div class="lead-content">
+                            <lightning-icon
+                              icon-name="utility:like"
+                              size="x-small"
+                              class="slds-m-right_xx-small"
+                            ></lightning-icon>
+                            <span class="lead-badge-text">Interessados</span>
+                            <span class="lead-badge-count"
+                              >{interessadosLeadsLabel}</span
+                            >
+                          </div>
+                        </button>
+
+                        <button
+                          onclick={handleCardClick}
+                          data-navigation="navigateToLeadInvalido"
+                          class="slds-button slds-button_reset lead-badge-icon"
+                          title="Leads Inválidos"
+                          data-id="lead-invalido-btn"
+                          onmouseover={stopPropagation}
+                        >
+                          <div class="lead-content">
+                            <lightning-icon
+                              icon-name="utility:error"
+                              size="x-small"
+                              class="slds-m-right_xx-small"
+                            ></lightning-icon>
+                            <span class="lead-badge-text">Inválidos</span>
+                            <span class="lead-badge-count"
+                              >{invalidoLeadsLabel}</span
+                            >
+                          </div>
+                        </button>
+
+                        <button
+                          onclick={handleCardClick}
+                          data-navigation="navigateToLeadNaoAtendeu"
+                          class="slds-button slds-button_reset lead-badge-icon"
+                          title="Lead Não Atendeu"
+                          data-id="lead-nao-atendeu-btn"
+                          onmouseover={stopPropagation}
+                        >
+                          <div class="lead-content">
+                            <lightning-icon
+                              icon-name="utility:end_call"
+                              size="x-small"
+                              class="slds-m-right_xx-small"
+                            ></lightning-icon>
+                            <span class="lead-badge-text">Não Atendeu</span>
+                            <span class="lead-badge-count"
+                              >{naoAtendeuLeadsLabel}</span
+                            >
+                          </div>
+                        </button>
+
+                        <button
+                          onclick={handleCardClick}
+                          data-navigation="navigateToLeadSemInteresse"
+                          class="slds-button slds-button_reset lead-badge-icon"
+                          title="Leads Sem Interesse"
+                          data-id="lead-sem-interesse-btn"
+                          onmouseover={stopPropagation}
+                        >
+                          <div class="lead-content">
+                            <lightning-icon
+                              icon-name="utility:dislike"
+                              size="x-small"
+                              class="slds-m-right_xx-small"
+                            ></lightning-icon>
+                            <span class="lead-badge-text">Sem Interesse</span>
+                            <span class="lead-badge-count"
+                              >{semInteresseLeadsLabel}</span
+                            >
+                          </div>
+                        </button>
+
+                        <button
+                          onclick={handleCardClick}
+                          data-navigation="navigateToLeadSemContato"
+                          class="slds-button slds-button_reset lead-badge-icon"
+                          title="Leads Sem Contato"
+                          data-id="lead-sem-contato-btn"
+                          onmouseover={stopPropagation}
+                        >
+                          <div class="lead-content">
+                            <lightning-icon
+                              icon-name="utility:no_connection"
+                              size="x-small"
+                              class="slds-m-right_xx-small"
+                            ></lightning-icon>
+                            <span class="lead-badge-text">Sem Contato</span>
+                            <span class="lead-badge-count"
+                              >{semContatoLeadsLabel}</span
+                            >
+                          </div>
+                        </button>
+
+                        <button
+                          onclick={handleCardClick}
+                          data-navigation="navigateToLeadSemPerfil"
+                          class="slds-button slds-button_reset lead-badge-icon"
+                          title="Leads Sem Perfil"
+                          data-id="lead-sem-perfil-btn"
+                          onmouseover={stopPropagation}
+                        >
+                          <div class="lead-content">
+                            <lightning-icon
+                              icon-name="utility:resource_absence"
+                              size="x-small"
+                              class="slds-m-right_xx-small"
+                            ></lightning-icon>
+                            <span class="lead-badge-text">Sem Perfil</span>
+                            <span class="lead-badge-count"
+                              >{semPerfilLeadsLabel}</span
+                            >
+                          </div>
+                        </button>
+
+
+                      </div>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- Cliente Card -->
+                <template if:true={cardType.isAccount}>
+                  <div
+                    class="slds-col card-column"
+                    key={cardType.id}
+                    data-card-id="account"
+                    draggable={isDraggable}
+                    ondragstart={handleDragStart}
+                    ondragend={handleDragEnd}
+                    ondragover={handleDragOver}
+                    ondrop={handleDrop}
+                  >
+                    <div
+                      onclick={handleCardClick}
+                      data-navigation="navigateToAccounts"
+                      class={accountCardClass}
+                      title="Ver todos os clientes"
+                    >
+                      <div
+                        class="drag-indicator"
+                        title="Arraste para reordenar"
+                        draggable="true"
+                        onclick={stopPropagation}
+                        onmousedown={stopPropagation}
+                        if:true={isEditMode}
+                      >
+                        <span class="dot-grid">
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                        </span>
+                      </div>
+                      <div class="metric-card-counter">
+                        {objectsCounts.accounts}
+                      </div>
+                      <div class="metric-card-label">
+                        <lightning-icon
+                          icon-name="standard:account"
+                          size="medium"
+                          class="slds-m-right_x-small"
+                        ></lightning-icon>
+                        <span>Clientes</span>
+                      </div>
+                      <div class="lead-badges-container">
+                        <!-- Botão Em Prospecção -->
+                        <button
+                          onclick={handleCardClick}
+                          data-navigation="navigateToClientesEmProspeccao"
+                          class="slds-button slds-button_reset lead-badge-icon"
+                          title="Clientes em Prospecção"
+                          data-id="clientes-prospeccao-btn"
+                          onmouseover={stopPropagation}
+                        >
+                          <div class="lead-content">
+                            <lightning-icon
+                              icon-name="utility:search"
+                              size="x-small"
+                              class="slds-m-right_xx-small"
+                            ></lightning-icon>
+                            <span class="lead-badge-text">Em Prospecção</span>
+                            <span class="lead-badge-count"
+                              >{clientesEmProspeccaoLabel}</span
+                            >
+                          </div>
+                        </button>
+
+                        <!-- Botão Clientes Reino -->
+                        <button
+                          onclick={handleCardClick}
+                          data-navigation="navigateToClientesReino"
+                          class="slds-button slds-button_reset lead-badge-icon"
+                          title="Clientes Reino"
+                          data-id="clientes-reino-btn"
+                          onmouseover={stopPropagation}
+                        >
+                          <div class="lead-content">
+                            <lightning-icon
+                              icon-name="utility:user"
+                              size="x-small"
+                              class="slds-m-right_xx-small"
+                            ></lightning-icon>
+                            <span class="lead-badge-text">Clientes Reino</span>
+                            <span class="lead-badge-count"
+                              >{clientesReinoLabel}</span
+                            >
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- Oportunidade Card -->
+                <template if:true={cardType.isOpportunity}>
+                  <div
+                    class="slds-col card-column"
+                    key={cardType.id}
+                    data-card-id="opportunity"
+                    draggable={isDraggable}
+                    ondragstart={handleDragStart}
+                    ondragend={handleDragEnd}
+                    ondragover={handleDragOver}
+                    ondrop={handleDrop}
+                  >
+                    <div
+                      onclick={handleCardClick}
+                      data-navigation="navigateToOpportunities"
+                      class={opportunityCardClass}
+                      title="Ver todas as oportunidades"
+                    >
+                      <div
+                        class="drag-indicator"
+                        title="Arraste para reordenar"
+                        draggable="true"
+                        onclick={stopPropagation}
+                        onmousedown={stopPropagation}
+                        if:true={isEditMode}
+                      >
+                        <span class="dot-grid">
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                        </span>
+                      </div>
+                      <div class="metric-card-counter">
+                        {objectsCounts.opportunities}
+                      </div>
+                      <div class="metric-card-label">
+                        <lightning-icon
+                          icon-name="standard:opportunity"
+                          size="medium"
+                          class="slds-m-right_x-small"
+                        ></lightning-icon>
+                        <span>Oportunidades</span>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- Contato Card -->
+                <template if:true={cardType.isContact}>
+                  <div
+                    class="slds-col card-column"
+                    key={cardType.id}
+                    data-card-id="contact"
+                    draggable={isDraggable}
+                    ondragstart={handleDragStart}
+                    ondragend={handleDragEnd}
+                    ondragover={handleDragOver}
+                    ondrop={handleDrop}
+                  >
+                    <div
+                      onclick={handleCardClick}
+                      data-navigation="navigateToContacts"
+                      class={contactCardClass}
+                      title="Ver todos os contatos"
+                    >
+                      <div
+                        class="drag-indicator"
+                        title="Arraste para reordenar"
+                        draggable="true"
+                        onclick={stopPropagation}
+                        onmousedown={stopPropagation}
+                        if:true={isEditMode}
+                      >
+                        <span class="dot-grid">
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                        </span>
+                      </div>
+                      <div class="metric-card-counter">
+                        {objectsCounts.contacts}
+                      </div>
+                      <div class="metric-card-label">
+                        <lightning-icon
+                          icon-name="standard:contact"
+                          size="medium"
+                          class="slds-m-right_x-small"
+                        ></lightning-icon>
+                        <span>Contatos</span>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- Tarefas Card -->
+                <template if:true={cardType.isTask}>
+                  <div
+                    class="slds-col card-column"
+                    key={cardType.id}
+                    data-card-id="task"
+                    draggable={isDraggable}
+                    ondragstart={handleDragStart}
+                    ondragend={handleDragEnd}
+                    ondragover={handleDragOver}
+                    ondrop={handleDrop}
+                  >
+                    <div
+                      onclick={handleCardClick}
+                      data-navigation="navigateToTasks"
+                      class={taskCardClass}
+                      title="Ver todas as tarefas"
+                    >
+                      <div
+                        class="drag-indicator"
+                        title="Arraste para reordenar"
+                        draggable="true"
+                        onclick={stopPropagation}
+                        onmousedown={stopPropagation}
+                        if:true={isEditMode}
+                      >
+                        <span class="dot-grid">
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                        </span>
+                      </div>
+                      <div class="metric-card-counter">{openTasksCount}</div>
+                      <div class="metric-card-label">
+                        <lightning-icon
+                          icon-name="standard:task"
+                          size="medium"
+                          class="slds-m-right_x-small slds-vertical-align_middle slds-m-bottom_xx-small"
+                        ></lightning-icon>
+                        <span>Tarefas</span>
+                      </div>
+
+                      <!-- Container for scrollable task list -->
+                      <div
+                        class="tasks-container slds-m-top_small slds-grid"
+                        onscroll={handleTaskScroll}
+                      >
+                        <template if:true={userOpenTasks.length}>
+                          <template for:each={userOpenTasks} for:item="task">
+                            <div
+                              key={task.Id}
+                              class="task-item slds-border_bottom slds-p-vertical_x-small"
+                              onclick={navigateToTaskRecord}
+                              data-id={task.Id}
+                            >
+                              <div
+                                class="task-content slds-grid slds-grid_vertical"
+                              >
+                                <span
+                                  class="task-subject slds-truncate"
+                                  title={task.Subject}
+                                >
+                                  {task.Subject}
+                                </span>
+                                <span
+                                  class="task-date slds-text-body_small slds-text-color_weak"
+                                  title={task.ActivityDate}
+                                >
+                                  {task.formattedDate}
+                                </span>
+                                <!-- Optionally display related record info -->
+                                <template if:true={task.RelatedWho}>
+                                  <div
+                                    class="task-related slds-text-body_small slds-text-color_weak slds-truncate"
+                                    title={task.RelatedWho}
+                                  >
+                                    <lightning-icon
+                                      icon-name="standard:user"
+                                      size="xx-small"
+                                      class="slds-m-right_xx-small"
+                                    ></lightning-icon>
+                                    {task.RelatedWho}
+                                  </div>
+                                </template>
+                                <template if:true={task.RelatedWhat}>
+                                  <div
+                                    class="task-related slds-text-body_small slds-text-color_weak slds-truncate"
+                                    title={task.RelatedWhat}
+                                  >
+                                    <lightning-icon
+                                      icon-name="standard:link"
+                                      size="xx-small"
+                                      class="slds-m-right_xx-small"
+                                    ></lightning-icon>
+                                    {task.RelatedWhat}
+                                  </div>
+                                </template>
+                              </div>
+                            </div>
+                          </template>
+                          <!-- Loading Spinner -->
+                          <template if:true={isLoadingMoreTasks}>
+                            <div
+                              class="slds-align_absolute-center slds-p-vertical_small"
+                            >
+                              <lightning-spinner
+                                alternative-text="Carregando mais tarefas..."
+                                size="small"
+                              ></lightning-spinner>
+                            </div>
+                          </template>
+                        </template>
+                        <!-- Placeholder when no tasks -->
+                        <template if:false={userOpenTasks.length}>
+                          <div
+                            class="slds-text-align_center slds-p-around_medium slds-text-color_weak"
+                          >
+                            <lightning-icon
+                              icon-name="utility:check"
+                              size="small"
+                              class="slds-m-bottom_small"
+                            ></lightning-icon>
+                            <p>Nenhuma tarefa aberta</p>
+                          </div>
+                        </template>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- Chamadas Card -->
+                <template if:true={cardType.isCall}>
+                  <div
+                    class="slds-col card-column"
+                    key={cardType.id}
+                    data-card-id="call"
+                    draggable={isDraggable}
+                    ondragstart={handleDragStart}
+                    ondragend={handleDragEnd}
+                    ondragover={handleDragOver}
+                    ondrop={handleDrop}
+                  >
+                    <div
+                      onclick={handleCardClick}
+                      data-navigation="navigateToCalls"
+                      class={callCardClass}
+                      title="Ver todas as chamadas"
+                    >
+                      <div
+                        class="drag-indicator"
+                        title="Arraste para reordenar"
+                        draggable="true"
+                        onclick={stopPropagation}
+                        onmousedown={stopPropagation}
+                        if:true={isEditMode}
+                      >
+                        <span class="dot-grid">
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                        </span>
+                      </div>
+                      <div class="metric-card-counter">{callsCount}</div>
+                      <div class="metric-card-label">
+                        <lightning-icon
+                          icon-name="standard:log_a_call"
+                          size="medium"
+                          class="slds-m-right_x-small slds-vertical-align_middle slds-m-bottom_xx-small"
+                        ></lightning-icon>
+                        <span>Chamadas</span>
+                      </div>
+                      <div class="lead-badges-container">
+                        <button
+                          onclick={handleCardClick}
+                          data-navigation="navigateToLeadsWithCalls"
+                          class="slds-button slds-button_reset lead-badge-icon"
+                          title="Leads com Chamadas"
+                          data-id="leads-com-chamadas-btn"
+                          onmouseover={stopPropagation}
+                        >
+                          <div class="lead-content">
+                            <span class="lead-badge-text"
+                              >Leads com Chamadas</span
+                            >
+                            <span class="lead-badge-count"
+                              >{leadsComChamadasLabel}</span
+                            >
+                          </div>
+                        </button>
+
+                        <button
+                          onclick={handleCardClick}
+                          data-navigation="navigateToLeadsWithoutCalls"
+                          class="slds-button slds-button_reset lead-badge-icon"
+                          title="Leads sem Chamadas"
+                          data-id="leads-sem-chamadas-btn"
+                          onmouseover={stopPropagation}
+                        >
+                          <div class="lead-content">
+                            <span class="lead-badge-text"
+                              >Leads Sem Chamadas</span
+                            >
+                            <span class="lead-badge-count"
+                              >{leadsWithoutCallsLabel}</span
+                            >
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- Events Card -->
+                <template if:true={cardType.isEvent}>
+                  <div
+                    class="slds-col card-column"
+                    key={cardType.id}
+                    data-card-id="event"
+                    draggable={isDraggable}
+                    ondragstart={handleDragStart}
+                    ondragend={handleDragEnd}
+                    ondragover={handleDragOver}
+                    ondrop={handleDrop}
+                  >
+                    <div
+                      onclick={handleCardClick}
+                      data-navigation="navigateToEvents"
+                      class={eventCardClass}
+                      title="Ver todos os compromissos"
+                    >
+                      <div
+                        class="drag-indicator"
+                        title="Arraste para reordenar"
+                        draggable="true"
+                        onclick={stopPropagation}
+                        onmousedown={stopPropagation}
+                        if:true={isEditMode}
+                      >
+                        <span class="dot-grid">
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                          <span class="dot"></span>
+                        </span>
+                      </div>
+                      <div class="metric-card-counter">
+                        {upcomingEventsCount}
+                      </div>
+                      <div class="metric-card-label">
+                        <lightning-icon
+                          icon-name="standard:event"
+                          size="medium"
+                          class="slds-m-right_x-small slds-vertical-align_middle slds-m-bottom_xx-small"
+                        ></lightning-icon>
+                        <span>Compromissos futuros</span>
+                      </div>
+                      <div
+                        class="events-container"
+                        onscroll={handleEventScroll}
+                      >
+                        <template if:true={userEvents.length}>
+                          <template for:each={userEvents} for:item="event">
+                            <div
+                              key={event.Id}
+                              class="event-item"
+                              onclick={navigateToEventRecord}
+                              data-id={event.Id}
+                            >
+                              <div class="event-content">
+                                <span
+                                  class="event-subject"
+                                  title={event.Subject}
+                                >
+                                  {event.Subject}
+                                </span>
+                                <span
+                                  class="event-date"
+                                  title={event.StartDateTime}
+                                >
+                                  {event.formattedDate}
+                                </span>
+                              </div>
+                              <template if:true={event.Location}>
+                                <div
+                                  class="event-location"
+                                  title={event.Location}
+                                >
+                                  <lightning-icon
+                                    icon-name="utility:location"
+                                    size="xx-small"
+                                    class="slds-m-right_xx-small"
+                                  ></lightning-icon>
+                                  {event.Location}
+                                </div>
+                              </template>
+                              <template if:true={event.Owner}>
+                                <div class="event-owner" title={event.Owner}>
+                                  <lightning-icon
+                                    icon-name="utility:user"
+                                    size="xx-small"
+                                    class="slds-m-right_xx-small"
+                                  ></lightning-icon>
+                                  {event.Owner}
+                                </div>
+                              </template>
+                            </div>
+                          </template>
+                          <!-- Loading Spinner -->
+                          <template if:true={isLoadingMoreEvents}>
+                            <div
+                              class="slds-align_absolute-center slds-p-vertical_small"
+                            >
+                              <lightning-spinner
+                                alternative-text="Carregando mais eventos..."
+                                size="small"
+                              ></lightning-spinner>
+                            </div>
+                          </template>
+                        </template>
+                        <template if:false={userEvents.length}>
+                          <div
+                            class="slds-text-align_center slds-p-around_medium"
+                          >
+                            <lightning-icon
+                              icon-name="utility:date_input"
+                              size="small"
+                              class="slds-m-bottom_small"
+                            ></lightning-icon>
+                            <p>Nenhum compromisso próximo</p>
+                          </div>
+                        </template>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+              </template>
+            </div>
+          </div>
+
+          <!-- Botões de ação -->
+          <div class={actionButtonsClass}>
+            <!-- Criar Lead -->
+            <div class="slds-col action-button-column">
+              <button
+                class="slds-button slds-button_neutral slds-button_stretch action-button"
+                onclick={openLeadModal}
+                title="Criar novo lead"
+              >
+                <lightning-icon
+                  icon-name="utility:add"
+                  size="x-small"
+                  class="slds-m-right_x-small"
+                ></lightning-icon>
+                Criar Lead
+              </button>
+            </div>
+
+            <!-- Novo Compromisso -->
+            <div class="slds-col action-button-column">
+              <button
+                class="slds-button slds-button_neutral slds-button_stretch action-button"
+                onclick={openAppointmentModal}
+                title="Criar novo compromisso"
+              >
+                <lightning-icon
+                  icon-name="standard:event"
+                  size="x-small"
+                  class="slds-m-right_x-small"
+                ></lightning-icon>
+                Novo Compromisso
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botão flutuante para exibir informações recentes -->
+    <div class={changesButtonClass}>
+      <button
+        class="slds-button slds-button_icon changes-button"
+        title="Alterações recentes"
+        onclick={openChangesModal}
+      >
+        <lightning-icon
+          icon-name="utility:help_center"
+          size="small"
+        ></lightning-icon>
+      </button>
+    </div>
+
+    <!-- Modal com o Flow embutido -->
+    <template if:true={isModalOpen}>
+      <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+          <!-- Header -->
+          <header class="slds-modal__header">
+            <button
+              class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+              title="Fechar"
+              onclick={closeModal}
+            >
+              <lightning-icon
+                icon-name="utility:close"
+                size="small"
+                alternative-text="Fechar"
+              ></lightning-icon>
+              <span class="slds-assistive-text">Fechar</span>
+            </button>
+            <h2 class="slds-text-heading_medium slds-hyphenate">
+              {modalTitle}
+            </h2>
+          </header>
+
+          <!-- Flow aqui -->
+          <div class="slds-modal__content slds-p-around_medium">
+            <lightning-flow
+              flow-api-name={activeFlow}
+              onstatuschange={handleFlowStatusChange}
+            ></lightning-flow>
+          </div>
+        </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Modal de alterações recentes -->
+    <template if:true={isChangesModalOpen}>
+      <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+          <!-- Header -->
+          <header class="slds-modal__header">
+            <button
+              class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+              title="Fechar"
+              onclick={closeChangesModal}
+            >
+              <lightning-icon
+                icon-name="utility:close"
+                size="small"
+                alternative-text="Fechar"
+              ></lightning-icon>
+              <span class="slds-assistive-text">Fechar</span>
+            </button>
+            <h2 class="slds-text-heading_medium slds-hyphenate">
+              Alterações recentes na interface
+            </h2>
+          </header>
+
+          <!-- Conteúdo -->
+          <div class="slds-modal__content slds-p-around_medium">
+            <ul class="slds-has-dividers_bottom-space">
+              <template for:each={recentChanges} for:item="change">
+                <li key={change.id} class="slds-item">
+                  <div class="slds-grid slds-grid_vertical">
+                    <h3
+                      class="slds-text-heading_small font-weight-bold slds-m-bottom_xx-small f"
+                    >
+                      {change.title}
+                    </h3>
+                    <div class="slds-text-body_regular">
+                      {change.description}
+                    </div>
+                    <div
+                      class="slds-text-body_small slds-text-color_weak slds-m-top_x-small"
+                    >
+                      {change.date}
+                    </div>
+                  </div>
+                </li>
+              </template>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Modal de customização de cards -->
+    <template if:true={isCustomizationModalOpen}>
+      <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+          <header class="slds-modal__header">
+            <button
+              class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+              title="Fechar"
+              onclick={closeCustomizationModal}
+            >
+              <lightning-icon
+                icon-name="utility:close"
+                size="small"
+                alternative-text="Fechar"
+              ></lightning-icon>
+              <span class="slds-assistive-text">Fechar</span>
+            </button>
+            <h2 class="slds-text-heading_medium slds-hyphenate">
+              Adicionar cards
+            </h2>
+          </header>
+          <div class="slds-modal__content slds-p-around_medium">
+            <p>Selecione os cards para exibir na sua dashboard:</p>
+            <div class="slds-m-top_medium">
+              <lightning-dual-listbox
+                name="cardSelection"
+                label="Selecione os cards"
+                source-label="Cards disponíveis"
+                selected-label="Cards selecionados"
+                options={cardSelectionOptions}
+                value={selectedCardValues}
+                onchange={handleCardSelectionChange}
+              ></lightning-dual-listbox>
+            </div>
+            <div class="slds-text-color_info slds-m-top_small">
+              Observação: Você pode selecionar quantos cards desejar. Se
+              adicionar mais de 4 cards, eles serão exibidos em linhas
+              adicionais.
+            </div>
+          </div>
+          <footer class="slds-modal__footer">
+            <button
+              class="slds-button slds-button_neutral"
+              onclick={closeCustomizationModal}
+            >
+              Cancelar
+            </button>
+            <button
+              class="slds-button slds-button_brand"
+              onclick={applyCardCustomization}
+            >
+              Aplicar
+            </button>
+          </footer>
+        </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Modal de histórico de atividades -->
+    <template if:true={isHistoryModalOpen}>
+      <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+          <!-- Header -->
+          <header class="slds-modal__header">
+            <button
+              class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+              title="Fechar"
+              onclick={closeHistoryModal}
+            >
+              <lightning-icon
+                icon-name="utility:close"
+                size="small"
+                alternative-text="Fechar"
+              ></lightning-icon>
+              <span class="slds-assistive-text">Fechar</span>
+            </button>
+            <h2 class="slds-text-heading_medium slds-hyphenate">
+              Histórico de atividades
+            </h2>
+          </header>
+
+          <!-- Conteúdo -->
+          <div class="slds-modal__content slds-p-around_medium">
+            <template if:true={isHistoryLoading}>
+              <div class="slds-is-relative slds-p-around_medium">
+                <lightning-spinner
+                  alternative-text="Carregando"
+                  size="small"
+                ></lightning-spinner>
+              </div>
+            </template>
+            <template if:false={isHistoryLoading}>
+              <template if:true={userActivities.length}>
+                <!-- Caixa de pesquisa para filtrar atividades -->
+                <div class="slds-form-element slds-m-bottom_medium">
+                  <div
+                    class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right"
+                  >
+                    <lightning-input
+                      type="search"
+                      label="Pesquisar atividades"
+                      placeholder="Digite para pesquisar..."
+                      value={searchTerm}
+                      onchange={handleSearchChange}
+                      variant="label-hidden"
+                    ></lightning-input>
+                  </div>
+                </div>
+
+                <!-- Filtros de data -->
+                <div
+                  class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium"
+                >
+                  <div
+                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-bottom_x-small"
+                  >
+                    <lightning-combobox
+                      label="Dia"
+                      name="dayFilter"
+                      value={dayFilter}
+                      options={dayFilterOptions}
+                      onchange={handleDateFilterChange}
+                      data-filter="day"
+                    ></lightning-combobox>
+                  </div>
+                  <div
+                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-bottom_x-small"
+                  >
+                    <lightning-combobox
+                      label="Mês"
+                      name="monthFilter"
+                      value={monthFilter}
+                      options={monthFilterOptions}
+                      onchange={handleDateFilterChange}
+                      data-filter="month"
+                    ></lightning-combobox>
+                  </div>
+                  <div
+                    class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-bottom_x-small"
+                  >
+                    <lightning-combobox
+                      label="Ano"
+                      name="yearFilter"
+                      value={yearFilter}
+                      options={yearFilterOptions}
+                      onchange={handleDateFilterChange}
+                      data-filter="year"
+                    ></lightning-combobox>
+                  </div>
+                </div>
+
+                <!-- Tabs de filtro -->
+                <div class="slds-tabs_default">
+                  <ul class="slds-tabs_default__nav" role="tablist">
+                    <li class={allTabClass} role="presentation">
+                      <a
+                        class="slds-tabs_default__link"
+                        role="tab"
+                        tabindex="0"
+                        onclick={handleHistoryTabChange}
+                        data-tab-value="all"
+                        aria-selected={isAllTabActive}
+                      >
+                        <span class="slds-tabs__left-icon">
+                          <lightning-icon
+                            icon-name="utility:list"
+                            size="x-small"
+                          ></lightning-icon>
+                        </span>
+                        Todos
+                      </a>
+                    </li>
+                    <li class={callTabClass} role="presentation">
+                      <a
+                        class="slds-tabs_default__link"
+                        role="tab"
+                        tabindex="-1"
+                        onclick={handleHistoryTabChange}
+                        data-tab-value="call"
+                        aria-selected={isCallTabActive}
+                      >
+                        <span class="slds-tabs__left-icon">
+                          <lightning-icon
+                            icon-name="standard:log_a_call"
+                            size="x-small"
+                          ></lightning-icon>
+                        </span>
+                        Chamadas
+                      </a>
+                    </li>
+                    <li class={eventsTabClass} role="presentation">
+                      <a
+                        class="slds-tabs_default__link"
+                        role="tab"
+                        tabindex="-1"
+                        onclick={handleHistoryTabChange}
+                        data-tab-value="events"
+                        aria-selected={isEventsTabActive}
+                      >
+                        <span class="slds-tabs__left-icon">
+                          <lightning-icon
+                            icon-name="standard:event"
+                            size="x-small"
+                          ></lightning-icon>
+                        </span>
+                        Eventos
+                      </a>
+                    </li>
+                    <li class={leadsTabClass} role="presentation">
+                      <a
+                        class="slds-tabs_default__link"
+                        role="tab"
+                        tabindex="-1"
+                        onclick={handleHistoryTabChange}
+                        data-tab-value="leads"
+                        aria-selected={isLeadsTabActive}
+                      >
+                        <span class="slds-tabs__left-icon">
+                          <lightning-icon
+                            icon-name="standard:lead"
+                            size="x-small"
+                          ></lightning-icon>
+                        </span>
+                        Leads
+                      </a>
+                    </li>
+                    <li class={opportunitiesTabClass} role="presentation">
+                      <a
+                        class="slds-tabs_default__link"
+                        role="tab"
+                        tabindex="-1"
+                        onclick={handleHistoryTabChange}
+                        data-tab-value="opportunities"
+                        aria-selected={isOpportunitiesTabActive}
+                      >
+                        <span class="slds-tabs__left-icon">
+                          <lightning-icon
+                            icon-name="standard:opportunity"
+                            size="x-small"
+                          ></lightning-icon>
+                        </span>
+                        Oportunidades
+                      </a>
+                    </li>
+                    <li class={othersTabClass} role="presentation">
+                      <a
+                        class="slds-tabs_default__link"
+                        role="tab"
+                        tabindex="-1"
+                        onclick={handleHistoryTabChange}
+                        data-tab-value="others"
+                        aria-selected={isOthersTabActive}
+                      >
+                        <span class="slds-tabs__left-icon">
+                          <lightning-icon
+                            icon-name="utility:threedots"
+                            size="x-small"
+                          ></lightning-icon>
+                        </span>
+                        Outros
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Lista de atividades filtradas -->
+                <div class="slds-m-top_medium">
+                  <template if:true={filteredActivities.length}>
+                    <ul
+                      class="slds-has-dividers_bottom-space"
+                      onscroll={handleActivitiesScroll}
+                    >
+                      <template
+                        for:each={filteredActivities}
+                        for:item="activity"
+                      >
+                        <li key={activity.id} class="slds-item">
+                          <div class="slds-grid slds-grid_vertical">
+                            <div class="slds-grid slds-grid_align-spread">
+                              <div
+                                class="slds-grid slds-grid_vertical-align-center"
+                              >
+                                <lightning-icon
+                                  icon-name={activity.iconName}
+                                  size="small"
+                                  class="slds-m-right_x-small"
+                                ></lightning-icon>
+                                <h3
+                                  class="slds-text-heading_small slds-m-bottom_xx-small"
+                                >
+                                  {activity.title}
+                                </h3>
+                              </div>
+                              <div
+                                class="slds-text-body_small slds-text-color_weak"
+                              >
+                                {activity.activityDate}
+                              </div>
+                            </div>
+                            <div class="slds-text-body_regular">
+                              {activity.description}
+                            </div>
+                            <div
+                              class="slds-grid slds-grid_align-spread slds-m-top_small"
+                            >
+                              <div class="slds-badge slds-badge_lightest">
+                                {activity.type}
+                              </div>
+                              <div class="slds-grid slds-grid_align-end">
+                                <template if:true={activity.relatedLeadId}>
+                                  <a
+                                    href="javascript:void(0);"
+                                    onclick={navigateToRelatedLead}
+                                    data-id={activity.relatedLeadId}
+                                    class="slds-text-link slds-m-right_medium"
+                                  >
+                                    <lightning-icon
+                                      icon-name="standard:lead"
+                                      size="x-small"
+                                      class="slds-m-right_xx-small"
+                                    ></lightning-icon>
+                                    Ver lead
+                                  </a>
+                                </template>
+                                <a
+                                  href="javascript:void(0);"
+                                  onclick={navigateToActivity}
+                                  data-id={activity.id}
+                                  class="slds-text-link"
+                                >
+                                  Ver detalhes
+                                </a>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                      </template>
+                    </ul>
+
+                    <!-- Indicador de carregamento quando estiver carregando mais atividades -->
+                    <template if:true={isLoadingMoreActivities}>
+                      <div class="slds-is-relative slds-p-around_medium">
+                        <lightning-spinner
+                          alternative-text="Carregando mais atividades"
+                          size="small"
+                        ></lightning-spinner>
+                      </div>
+                    </template>
+                  </template>
+                  <template if:false={filteredActivities.length}>
+                    <div
+                      class="slds-illustration slds-illustration_small slds-m-top_large"
+                    >
+                      <div class="slds-text-longform slds-text-align_center">
+                        <h3 class="slds-text-heading_medium">
+                          Nenhuma atividade encontrada
+                        </h3>
+                        <p class="slds-text-body_regular">
+                          Não há atividades para mostrar com os critérios
+                          selecionados.
+                        </p>
+                      </div>
+                    </div>
+                  </template>
+                </div>
+              </template>
+              <template if:false={userActivities.length}>
+                <div class="slds-illustration slds-illustration_small">
+                  <div class="slds-text-longform">
+                    <h3 class="slds-text-heading_medium">
+                      Nenhuma atividade encontrada
+                    </h3>
+                    <p class="slds-text-body_regular">
+                      Suas atividades recentes aparecerão aqui.
+                    </p>
+                  </div>
+                </div>
+              </template>
+            </template>
+          </div>
+        </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Modal do appointmentEditor -->
+    <template if:true={isAppointmentModalOpen}>
+      <c-appointment-editor
+        show-modal={isAppointmentModalOpen}
+        onclose={closeAppointmentModal}
+        onsave={handleAppointmentSave}
+      ></c-appointment-editor>
+    </template>
+  </div>
+</template>

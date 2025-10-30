@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig
+      targets="lightning__AppPage,lightning__HomePage,lightning__RecordPage"
+    >
+            <property
+        name="customGreetingMorning"
+        type="String"
+        label="Saudação para Manhã"
+        default="Bom dia"
+        description="Texto de saudação personalizado para horário da manhã (5h às 12h)"
+      />
+            <property
+        name="customGreetingAfternoon"
+        type="String"
+        label="Saudação para Tarde"
+        default="Boa tarde"
+        description="Texto de saudação personalizado para horário da tarde (12h às 18h)"
+      />
+            <property
+        name="customGreetingEvening"
+        type="String"
+        label="Saudação para Noite"
+        default="Boa noite"
+        description="Texto de saudação personalizado para horário da noite (18h às 5h)"
+      />
+            <property
+        name="customMessage"
+        type="String"
+        label="Mensagem Customizada"
+        default="Experimente o novo Modo de edição ✏️"
+        description="Mensagem personalizada exibida abaixo da saudação"
+      />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
